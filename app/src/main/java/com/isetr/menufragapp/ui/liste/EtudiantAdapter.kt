@@ -2,16 +2,20 @@ package com.isetr.menufragapp.ui.liste
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import androidx.room.Update
 import com.isetr.menufragapp.data.Etudiant
 import com.isetr.menufragapp.databinding.ItemEtudiantBinding
 
 class EtudiantAdapter(
     private val etudiants: MutableList<Etudiant>,
     // 🔑 AJOUT CRUCIAL : Une fonction qui prend un Etudiant et ne retourne rien
-    private val onItemClicked: (Etudiant) -> Unit
+    private val onItemClicked: (Etudiant) -> Unit,
+    private val onItemLongClicked: (Etudiant) -> Unit,
+    private val onItemUpdate: (Etudiant) -> Unit
 ) : RecyclerView.Adapter<EtudiantAdapter.EtudiantViewHolder>(){
     //RecyclerView.Adapter<Etudiant, EtudiantAdapter.EtudiantViewHolder>()
     // Crée le ViewHolder
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EtudiantViewHolder {
         val binding = ItemEtudiantBinding.inflate(
             LayoutInflater.from(parent.context),
@@ -31,6 +35,13 @@ class EtudiantAdapter(
             // qui nous a été passée par le Fragment, lui transmettant l'objet Etudiant.
             onItemClicked(etudiant)
         }
+        holder.itemView.setOnLongClickListener {
+            onItemLongClicked(etudiant)
+            true
+        }
+        holder.binding.btnUpdate.setOnClickListener {
+            onItemUpdate(etudiant)
+        }
     }
 
     override fun getItemCount() = etudiants.size
@@ -41,7 +52,7 @@ class EtudiantAdapter(
         notifyDataSetChanged()
     }
     // Le ViewHolder contient les références des vues d'une ligne
-    inner class EtudiantViewHolder(private val binding: ItemEtudiantBinding) :
+    inner class EtudiantViewHolder(val binding: ItemEtudiantBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
         fun bind(etudiant: Etudiant) {

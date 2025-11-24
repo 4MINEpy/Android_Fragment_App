@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".ui.detail.DetailFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/title_detail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Détails de l'étudiant"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:paddingBottom="16dp" />
+
+        <!-- ID -->
+        <TextView
+            android:id="@+id/id_etudiant"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ID: "
+            android:textSize="18sp"
+            android:paddingBottom="8dp" />
+
+        <!-- Classe -->
+        <TextView
+            android:id="@+id/classe_etudiant"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Classe: "
+            android:textSize="18sp"
+            android:paddingBottom="8dp" />
+
+        <!-- Email -->
+        <TextView
+            android:id="@+id/email_etudiant"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Email: "
+            android:textSize="18sp"
+            android:paddingBottom="8dp" />
+
+    </LinearLayout>
+
+</ScrollView>

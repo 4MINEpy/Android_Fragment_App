@@ -1,6 +1,9 @@
 pluginManagement {
     repositories {
         google {
+            google()
+            mavenCentral()
+            gradlePluginPortal()
             content {
                 includeGroupByRegex("com\\.android.*")
                 includeGroupByRegex("com\\.google.*")
@@ -16,6 +19,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        gradlePluginPortal()
     }
 }
 

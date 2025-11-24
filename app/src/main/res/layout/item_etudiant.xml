@@ -31,5 +31,14 @@
             android:textSize="14sp"
             android:text="Classe : XXXX" />
 
+        <!-- Update button -->
+        <Button
+            android:id="@+id/btn_update"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="8dp"
+            android:text="Update" />
+
     </LinearLayout>
 </androidx.cardview.widget.CardView>

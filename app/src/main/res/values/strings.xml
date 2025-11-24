@@ -11,4 +11,7 @@
     <string name="menu_ajout">Ajouter Etudiant</string>
     <string name="menu_liste">"Liste des étudiants "</string>
     <string name="menu_detail">Detail Etudiant</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="detail_de_l_etudiant_s_lectionn">Detail de l\'etudiant Sélectionné</string>
 </resources>

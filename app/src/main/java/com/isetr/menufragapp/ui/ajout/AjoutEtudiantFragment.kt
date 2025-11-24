@@ -50,15 +50,16 @@ class AjoutEtudiantFragment : Fragment() {
     }
 
     private fun ajouterEtudiant() {
-        val id = binding.editTextId.text.toString()
+        val idstr = binding.editTextId.text.toString()
+        val id = idstr.toInt()
         val filiere = binding.editTextClasse.text.toString()
         val email = binding.editTextMail.text.toString()
 
-        if (id.isNotBlank() && filiere.isNotBlank()) {
+        if (idstr.isNotBlank() && filiere.isNotBlank()) {
             val nouvelEtudiant = Etudiant(id, filiere, email)
 
             // 1. Appelle la fonction du ViewModel pour modifier les données
-            etudiantViewModel.addEtudiant(nouvelEtudiant)
+            etudiantViewModel.insertEtudiant(nouvelEtudiant)
             // (Optionnel : afficher un Toast de succès)
             Toast.makeText(requireContext(), "Étudiant ajouté : $id", Toast.LENGTH_SHORT).show()
             binding.editTextClasse.text?.clear()

@@ -11,12 +11,18 @@ import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
+import com.isetr.menufragapp.data.EtudiantDatabase
+import com.isetr.menufragapp.data.EtudiantRepository
 import com.isetr.menufragapp.databinding.ActivityMainBinding
+import com.isetr.menufragapp.viewModel.EtudiantViewModel
+import com.isetr.menufragapp.viewModel.EtudiantViewModelFactory
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
+    lateinit var etudiantViewModel: EtudiantViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,6 +32,10 @@ class MainActivity : AppCompatActivity() {
 
         setSupportActionBar(binding.appBarMain.toolbar)
 
+        val dao = EtudiantDatabase.getDatabase(this).etudiantDao()
+        val repository = EtudiantRepository(dao)
+        val factory = EtudiantViewModelFactory(repository)
+        etudiantViewModel = ViewModelProvider(this, factory).get(EtudiantViewModel::class.java)
         binding.appBarMain.fab.setOnClickListener {
             Snackbar.make(it, "Replace with your own action", Snackbar.LENGTH_LONG)
         }
@@ -43,11 +53,6 @@ class MainActivity : AppCompatActivity() {
         navView.setupWithNavController(navController)
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        // Inflate the menu; this adds items to the action bar if it is present.
-        menuInflater.inflate(R.menu.main, menu)
-        return true
-    }
 
     override fun onSupportNavigateUp(): Boolean {
         val navController = findNavController(R.id.nav_host_fragment_content_main)

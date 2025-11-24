@@ -6,37 +6,33 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
+import com.isetr.menufragapp.MainActivity
 import com.isetr.menufragapp.databinding.FragmentHomeBinding
 import com.isetr.menufragapp.viewModel.EtudiantViewModel
 
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
-
-    // This property is only valid between onCreateView and
-    // onDestroyView.
     private val binding get() = _binding!!
+
+    private lateinit var etudiantViewModel: EtudiantViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val etudiantViewModel =
-            ViewModelProvider(this).get(EtudiantViewModel::class.java)
 
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
-        val root: View = binding.root
+
+
+        //etudiantViewModel = (requireActivity() as MainActivity).etudiantViewModel
 
         val textView: TextView = binding.textHome
         textView.text = "Bienvenue Home Fragment"
-        //etudiantViewModel.text.observe(viewLifecycleOwner) {
-          //  textView.text = it }
-        return root
+
+        return binding.root
     }
-
-
 
     override fun onDestroyView() {
         super.onDestroyView()
